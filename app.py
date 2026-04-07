@@ -38,6 +38,12 @@ species = st.selectbox('Choose a species', df['species'].unique())
 df2 = df.loc[df['species'] == species]
 st.dataframe(df2)
 
+#choose multiple values from the speciec
+species = st.multiselect('Choose a species', df['species'].unique())
+
+df2 = df.loc[df['species'].isin(species)]
+st.dataframe(df2)
+
 #plot
 st.line_chart(df2['culmen_length_mm'])
 
